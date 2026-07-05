@@ -1,0 +1,150 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Sora:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: 'Sora', sans-serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+
+  --background: 220 39% 92%;
+  --foreground: 222 48% 20%;
+
+  --card: 0 0% 100%;
+  --card-foreground: 222 48% 20%;
+
+  --popover: 0 0% 100%;
+  --popover-foreground: 222 48% 20%;
+
+  --primary: 223 76% 54%;
+  --primary-foreground: 0 0% 100%;
+
+  --secondary: 220 35% 88%;
+  --secondary-foreground: 222 48% 20%;
+
+  --muted: 220 30% 87%;
+  --muted-foreground: 220 15% 45%;
+
+  --accent: 35 96% 52%;
+  --accent-foreground: 0 0% 100%;
+
+  --destructive: 0 78% 57%;
+  --destructive-foreground: 0 0% 100%;
+
+  --border: 220 30% 79%;
+  --input: 220 30% 79%;
+  --ring: 223 76% 54%;
+
+  --radius: 1rem;
+}
+
+.dark {
+  --background: 220 39% 92%;
+  --foreground: 222 48% 20%;
+  --card: 0 0% 100%;
+  --card-foreground: 222 48% 20%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 222 48% 20%;
+  --primary: 223 76% 54%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 220 35% 88%;
+  --secondary-foreground: 222 48% 20%;
+  --muted: 220 30% 87%;
+  --muted-foreground: 220 15% 45%;
+  --accent: 35 96% 52%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 78% 57%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 220 30% 79%;
+  --input: 220 30% 79%;
+  --ring: 223 76% 54%;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-body);
+    background-image: linear-gradient(180deg, rgba(71, 112, 223, 0.12) 0%, rgba(233, 238, 248, 0.85) 18%, rgba(227, 234, 247, 1) 100%);
+    overscroll-behavior-y: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button,
+  [role="button"],
+  input,
+  textarea,
+  select {
+    touch-action: manipulation;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    @apply font-bold tracking-tight text-foreground;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/90 backdrop-blur-sm border border-white shadow-lg;
+  }
+  
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary via-blue-500 to-cyan-500;
+  }
+
+  .premium-shadow {
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.55),
+                0 12px 30px rgba(25, 58, 135, 0.08),
+                0 25px 80px rgba(24, 54, 124, 0.1);
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-primary/25 rounded-full hover:bg-primary/35 transition-colors;
+}
+
+/* Animation Utilities */
+.animate-in-fade {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Text Truncate Utilities */
+.line-clamp-1 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+}
+
+.line-clamp-2 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.line-clamp-3 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
